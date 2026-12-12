@@ -3,6 +3,7 @@ package io.github.youndie.shashki.rider.feature.ride.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.youndie.shashki.protocol.format.asDistance
@@ -23,11 +24,13 @@ public fun FinishedScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val currentOnDone by rememberUpdatedState(onDone)
+    val currentOnFailed by rememberUpdatedState(onFailed)
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                FinishedUiEvent.Done -> onDone()
-                is FinishedUiEvent.Failed -> onFailed(event.message)
+                FinishedUiEvent.Done -> currentOnDone()
+                is FinishedUiEvent.Failed -> currentOnFailed(event.message)
             }
         }
     }

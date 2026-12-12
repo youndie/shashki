@@ -3,6 +3,7 @@ package io.github.youndie.shashki.rider.feature.ride.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.youndie.shashki.protocol.format.asDistance
@@ -30,12 +31,15 @@ public fun MatchingScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val currentOnAssigned by rememberUpdatedState(onAssigned)
+    val currentOnBack by rememberUpdatedState(onBack)
+    val currentOnFailed by rememberUpdatedState(onFailed)
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                is MatchingUiEvent.Assigned -> onAssigned(event.rideId)
-                MatchingUiEvent.Back -> onBack()
-                is MatchingUiEvent.Failed -> onFailed(event.message)
+                is MatchingUiEvent.Assigned -> currentOnAssigned(event.rideId)
+                MatchingUiEvent.Back -> currentOnBack()
+                is MatchingUiEvent.Failed -> currentOnFailed(event.message)
             }
         }
     }

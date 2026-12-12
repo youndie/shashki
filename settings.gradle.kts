@@ -33,9 +33,8 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
     // mavenCentral() with its content filters, the shared `wip` catalog, and the check that this
     // repository's `.editorconfig` is the one the rest of them use.
-    id("io.github.youndie.sborka.settings") version "0.5.0.137"
+    id("io.github.youndie.sborka.settings") version "0.5.0.142"
 }
-
 
 // The protocol both halves read, the server that speaks it, and the rider that speaks to it.
 //

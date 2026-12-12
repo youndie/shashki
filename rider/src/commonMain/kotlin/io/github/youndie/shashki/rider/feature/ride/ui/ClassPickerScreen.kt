@@ -3,6 +3,7 @@ package io.github.youndie.shashki.rider.feature.ride.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.youndie.shashki.protocol.RideClass
@@ -34,11 +35,13 @@ public fun ClassPickerScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val currentOnOrdered by rememberUpdatedState(onOrdered)
+    val currentOnFailed by rememberUpdatedState(onFailed)
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                is ClassPickerUiEvent.Ordered -> onOrdered(event.rideId)
-                is ClassPickerUiEvent.Failed -> onFailed(event.message)
+                is ClassPickerUiEvent.Ordered -> currentOnOrdered(event.rideId)
+                is ClassPickerUiEvent.Failed -> currentOnFailed(event.message)
             }
         }
     }

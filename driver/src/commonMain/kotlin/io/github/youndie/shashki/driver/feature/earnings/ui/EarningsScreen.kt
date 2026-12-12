@@ -3,6 +3,7 @@ package io.github.youndie.shashki.driver.feature.earnings.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.youndie.shashki.ui.screens.DriverEarnings
@@ -19,10 +20,11 @@ public fun EarningsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val currentOnFailed by rememberUpdatedState(onFailed)
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                is EarningsUiEvent.Failed -> onFailed(event.message)
+                is EarningsUiEvent.Failed -> currentOnFailed(event.message)
             }
         }
     }
