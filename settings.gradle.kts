@@ -36,7 +36,6 @@ plugins {
     id("io.github.youndie.sborka.settings") version "0.5.0.142"
 }
 
-
 // The protocol both halves read, the server that speaks it, and the rider that speaks to it.
 //
 // The clients waited on B-01 deliberately — a module whose target list is a guess is a module that
