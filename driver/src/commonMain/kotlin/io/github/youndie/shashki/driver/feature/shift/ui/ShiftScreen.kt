@@ -3,6 +3,7 @@ package io.github.youndie.shashki.driver.feature.shift.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.youndie.shashki.driver.feature.earnings.ui.trips
@@ -39,12 +40,15 @@ public fun ShiftScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val currentOnAccepted by rememberUpdatedState(onAccepted)
+    val currentOnGone by rememberUpdatedState(onGone)
+    val currentOnFailed by rememberUpdatedState(onFailed)
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                is ShiftUiEvent.Accepted -> onAccepted(event.rideId)
-                ShiftUiEvent.Gone -> onGone()
-                is ShiftUiEvent.Failed -> onFailed(event.message)
+                is ShiftUiEvent.Accepted -> currentOnAccepted(event.rideId)
+                ShiftUiEvent.Gone -> currentOnGone()
+                is ShiftUiEvent.Failed -> currentOnFailed(event.message)
             }
         }
     }

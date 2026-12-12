@@ -3,6 +3,7 @@ package io.github.youndie.shashki.rider.feature.history.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.youndie.shashki.ui.screens.RiderHistory
@@ -23,10 +24,11 @@ public fun HistoryScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val currentOnFailed by rememberUpdatedState(onFailed)
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                is HistoryUiEvent.Failed -> onFailed(event.message)
+                is HistoryUiEvent.Failed -> currentOnFailed(event.message)
             }
         }
     }

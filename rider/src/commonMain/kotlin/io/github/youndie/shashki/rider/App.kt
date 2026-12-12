@@ -5,7 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
@@ -252,12 +254,13 @@ private fun RiderNavigation(modifier: Modifier = Modifier) {
 private fun SignInCallback(onDone: () -> Unit) {
     val session = koinInject<Session>()
     val bar = remember { addressBar() }
+    val currentOnDone by rememberUpdatedState(onDone)
     LaunchedEffect(Unit) {
         val query = bar.queryAt()
         val code = query["code"]
         val state = query["state"]
         if (code != null && state != null) session.complete(code, state)
-        onDone()
+        currentOnDone()
     }
 }
 

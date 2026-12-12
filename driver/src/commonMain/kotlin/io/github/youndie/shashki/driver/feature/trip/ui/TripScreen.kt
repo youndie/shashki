@@ -3,6 +3,7 @@ package io.github.youndie.shashki.driver.feature.trip.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.youndie.shashki.protocol.LegTarget
@@ -27,11 +28,13 @@ public fun DriverTripScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val currentOnFinished by rememberUpdatedState(onFinished)
+    val currentOnFailed by rememberUpdatedState(onFailed)
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                DriverTripUiEvent.Finished -> onFinished()
-                is DriverTripUiEvent.Failed -> onFailed(event.message)
+                DriverTripUiEvent.Finished -> currentOnFinished()
+                is DriverTripUiEvent.Failed -> currentOnFailed(event.message)
             }
         }
     }
