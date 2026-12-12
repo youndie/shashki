@@ -96,7 +96,7 @@ private fun Route.riderRoutes() {
     // rather than in their own `Route.` function so the switch that protects them stays one switch.
     post<Rides.Rate> { route ->
         val body = call.receive<RideRating>()
-        rateRide(RateRideUseCase.Params(route.id, body.stars)).getOrThrow()
+        val _ = rateRide(RateRideUseCase.Params(route.id, body.stars)).getOrThrow()
         // **204 and not the rating back.** `Rating` is a domain type and answering with it would put
         // it on the wire, which is the thing `:protocol` exists to prevent — the first version did
         // exactly that and the client got "Serializer for class 'Rating' is not found". There is

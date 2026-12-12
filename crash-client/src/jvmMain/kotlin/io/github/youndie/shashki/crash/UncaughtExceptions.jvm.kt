@@ -24,13 +24,14 @@ public actual fun installCrashReporting(
 ) {
     val previous = Thread.getDefaultUncaughtExceptionHandler()
     Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
-        runCatching {
-            runBlocking(scope.coroutineContext) {
-                kotlinx.coroutines.withTimeout(SEND_TIMEOUT_MS) {
-                    reporter.report(throwable, mapOf("thread" to thread.name))
+        val _ =
+            runCatching {
+                runBlocking(scope.coroutineContext) {
+                    kotlinx.coroutines.withTimeout(SEND_TIMEOUT_MS) {
+                        reporter.report(throwable, mapOf("thread" to thread.name))
+                    }
                 }
             }
-        }
         previous?.uncaughtException(thread, throwable)
     }
 }

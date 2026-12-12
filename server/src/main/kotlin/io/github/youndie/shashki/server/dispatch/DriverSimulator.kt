@@ -157,7 +157,7 @@ internal class DriverSimulator(
                 "ktlint:kapkan:cancellation-swallowed",
                 "closing the session is synchronous, and this finally must run on the way out",
             )
-            runCatching { session.close() }
+            val _ = runCatching { session.close() }
         }
     }
 

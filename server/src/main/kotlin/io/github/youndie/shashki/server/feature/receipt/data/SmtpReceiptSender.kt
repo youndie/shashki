@@ -100,7 +100,7 @@ public class SmtpReceiptSender(
                 "ktlint:kapkan:cancellation-swallowed",
                 "quitting the session is the way out: rethrowing here would leave it open",
             )
-            runCatching { session.quit() }
+            val _ = runCatching { session.quit() }
         }
     }
 
