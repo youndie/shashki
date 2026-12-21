@@ -42,11 +42,12 @@ re-prioritising one must never move its file.
 
 <!-- BEGIN INDEX -->
 
-## Open (1)
+## Open (2)
 
 | Task | | Priority | Size | Blocked by |
 |---|---|---|---|---|
 | [B-94](docs/backlog/B-94-a-tap-on-the-map-cannot-become-a-place.md) `[?]` | A tap on the map cannot become a place, though the projection has always known how | P2 | M | - |
+| [B-104](docs/backlog/B-104-mutation-survivors.md) `[ ]` | Run kaputt over the receipt claim and the ride history with Postgres and the broker, and pin what survives | P3 | S | - |
 
 ## Closed (102)
 
