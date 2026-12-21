@@ -9,7 +9,7 @@
 # The convention plugins. The settings plugin is versioned in `settings.gradle.kts`; these are the
 # project half, and they need a version here because the root build has to put them on the plugin
 # classpath — see the note there.
-sborka = "0.5.0.142"
+sborka = "0.5.0.155"
 
 # Ktor's own version is `wip.versions.ktor`; these are the artefacts, which the shared catalog does
 # not carry because which of them a service needs is the service's business.
@@ -203,4 +203,5 @@ s3-client-jvm = { module = "io.github.youndie:s3-client-jvm", version.ref = "s3k
 sborkaJvm = { id = "io.github.youndie.sborka.jvm", version.ref = "sborka" }
 sborkaKmp = { id = "io.github.youndie.sborka.kmp", version.ref = "sborka" }
 sborkaLint = { id = "io.github.youndie.sborka.lint", version.ref = "sborka" }
+sborkaMutation = { id = "io.github.youndie.sborka.mutation", version.ref = "sborka" }
 viddik = { id = "io.github.youndie.viddik", version.ref = "viddik" }
